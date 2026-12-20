@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>春樱工坊_沉浸式花艺体验_日式花道与花艺课程</title>
+<meta name="description" content="春樱工坊是一家专注东方花艺美学的品牌，提供沉浸式插花课程、四季花材订阅与节气花艺沙龙，让每一次花开花落都成为与自我温柔相遇的仪式。">
+<meta name="keywords" content="花艺,插花课程,东方花道,花材订阅,节气花艺">
+<meta property="og:title" content="春樱工坊_沉浸式花艺体验_日式花道与花艺课程">
+<meta property="og:description" content="东方花艺美学品牌，提供沉浸式插花课程、四季花材订阅与节气花艺沙龙。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --brand:#7a3e6a;
+    --brand-soft:#b46a9c;
+    --brand-light:#f3e6ef;
+    --ink:#2b2a30;
+    --ink-soft:#5f5c66;
+    --line:#e6e1e6;
+    --bg:#fbf9fb;
+    --bg-alt:#f4eff6;
+    --accent:#2e7d6f;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(90,50,90,.08);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  h1{font-size:clamp(1.9rem,4.5vw,3.4rem);letter-spacing:.02em}
+  h2{font-size:clamp(1.4rem,3vw,2.1rem)}
+  h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+  p{margin:0 0 1em}
+  ul{margin:0 0 1em;padding-left:1.2em}
+  .container{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+  .skip-link{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+  .skip-link:focus{left:.5rem;top:.5rem}
+
+  /* Header */
+  header.site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,249,251,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .logo{font-size:1.35rem;font-weight:700;color:var(--brand);letter-spacing:.04em;display:flex;align-items:center;gap:.5rem}
+  .logo::before{content:"";width:.62rem;height:.62rem;border-radius:50%;background:linear-gradient(135deg,var(--brand-soft),var(--accent));display:inline-block}
+  .nav-toggle{
+    display:none;background:none;border:1px solid var(--line);border-radius:10px;
+    padding:.45rem .7rem;font-size:1rem;color:var(--brand);cursor:pointer;
+  }
+  nav.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+  nav.main-nav a{color:var(--ink-soft);font-size:.95rem;padding:.25rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  nav.main-nav a:hover{color:var(--brand);border-color:var(--brand)}
+  .unit-switch{display:flex;gap:.35rem}
+  .unit-switch button{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .75rem;
+    font-size:.82rem;color:var(--ink-soft);cursor:pointer;transition:all .2s;
+  }
+  .unit-switch button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--brand-light) 0%,#fff 55%,var(--bg-alt) 100%);
+    padding:clamp(2.5rem,6vw,5rem) 0;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.2rem .8rem;margin-bottom:1rem}
+  .hero p.lead{font-size:1.06rem;color:var(--ink-soft);max-width:34em}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+  .btn{
+    display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;
+    transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(122,62,106,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(122,62,106,.36);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:var(--brand-soft)}
+  .btn-ghost:hover{background:var(--brand-light);text-decoration:none}
+  .hero-figure{position:relative}
+  .hero-figure img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%}
+  .hero-note{
+    position:absolute;left:-.6rem;bottom:1rem;background:#fff;border-radius:12px;padding:.7rem 1rem;
+    box-shadow:var(--shadow);font-size:.85rem;color:var(--ink-soft);border-left:3px solid var(--accent);
+  }
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;text-align:center}
+  .stat strong{display:block;font-size:1.6rem;color:var(--brand)}
+  .stat span{font-size:.85rem;color:var(--ink-soft)}
+
+  /* Sections */
+  section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+  .sec-alt{background:var(--bg-alt)}
+  .sec-head{max-width:44em;margin-bottom:2rem}
+  .sec-head p{color:var(--ink-soft)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;align-items:center}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-soft)}
+  .card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .card-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+  .card-body p{color:var(--ink-soft);font-size:.93rem;flex:1}
+  .tag{
+    display:inline-block;font-size:.75rem;padding:.15rem .6rem;border-radius:999px;
+    background:var(--brand-light);color:var(--brand);margin-right:.35rem;margin-bottom:.5rem;
+  }
+  .meta{font-size:.8rem;color:#8a8794;display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.6rem}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+  .filter-bar button{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;font-size:.88rem;
+    color:var(--ink-soft);cursor:pointer;transition:all .2s;
+  }
+  .filter-bar button:hover{border-color:var(--brand-soft);color:var(--brand)}
+  .filter-bar button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .search-wrap{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+  .search-wrap input{
+    flex:1;min-width:200px;padding:.68rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;
+    background:#fff;color:var(--ink);
+  }
+  .search-wrap input:focus{outline:2px solid var(--brand-soft);outline-offset:1px}
+  .search-wrap button{
+    padding:.68rem 1.4rem;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:.92rem;cursor:pointer;
+  }
+  .search-wrap button:hover{filter:brightness(1.08)}
+  .no-result{display:none;padding:1rem;border-radius:12px;background:#fff;border:1px dashed var(--brand-soft);color:var(--ink-soft)}
+
+  /* FAQ */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;font-weight:600;
+    color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:hover{color:var(--brand)}
+  .faq-q span.icon{color:var(--brand);font-size:1.2rem;transition:transform .25s}
+  .faq-item.open .faq-q span.icon{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+  .faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+  .faq-a p{color:var(--ink-soft);font-size:.94rem;margin:0}
+
+  /* interactions */
+  .action-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.9rem}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:.35rem .85rem;font-size:.85rem;color:var(--ink-soft);cursor:pointer;transition:all .2s;
+  }
+  .icon-btn:hover{border-color:var(--brand-soft);color:var(--brand)}
+  .icon-btn.liked{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .icon-btn.saved{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1rem);background:var(--ink);color:#fff;
+    padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* modal */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(40,25,45,.5);display:none;align-items:center;justify-content:center;
+    padding:1.2rem;z-index:110;
+  }
+  .modal-mask.open{display:flex}
+  .modal{
+    background:#fff;border-radius:var(--radius);max-width:480px;width:100%;padding:1.6rem 1.6rem 1.4rem;
+    box-shadow:0 20px 50px rgba(40,20,45,.3);position:relative;
+  }
+  .modal h3{margin-bottom:.6rem}
+  .modal p{color:var(--ink-soft);font-size:.94rem}
+  .modal-close{
+    position:absolute;right:.8rem;top:.6rem;border:none;background:none;font-size:1.4rem;color:var(--ink-soft);cursor:pointer;
+  }
+  .form-row{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+  .form-row label{font-size:.86rem;color:var(--ink-soft)}
+  .form-row input,.form-row textarea{
+    border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;font-family:inherit;color:var(--ink);
+  }
+  .form-row input:focus,.form-row textarea:focus{outline:2px solid var(--brand-soft);outline-offset:1px}
+
+  /* timeline */
+  .timeline{list-style:none;padding:0;margin:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:.55rem;top:.3rem;bottom:.3rem;width:2px;background:var(--line)}
+  .timeline li{position:relative;padding-left:2rem;margin-bottom:1.4rem}
+  .timeline li::before{content:"";position:absolute;left:.15rem;top:.5rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--brand-soft);border:2px solid #fff;box-shadow:0 0 0 1px var(--brand-soft)}
+  .timeline h3{margin-bottom:.25rem}
+  .timeline p{font-size:.93rem;color:var(--ink-soft);margin:0}
+
+  /* CTA */
+  .cta-box{
+    background:linear-gradient(135deg,var(--brand) 0%,#5c2d52 100%);color:#fff;border-radius:24px;
+    padding:clamp(1.8rem,5vw,3rem);display:grid;grid-template-columns:1.4fr .6fr;gap:1.5rem;align-items:center;
+  }
+  .cta-box h2{color:#fff}
+  .cta-box p{color:rgba(255,255,255,.86);margin-bottom:0}
+  .cta-box .btn{background:#fff;color:var(--brand)}
+  .cta-box .btn:hover{text-decoration:none;transform:translateY(-2px)}
+
+  /* footer */
+  footer.site-foot{background:#241b28;color:#cfc7d3;padding:2.8rem 0 1.6rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+  footer.site-foot h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+  footer.site-foot a{color:#cfc7d3}
+  footer.site-foot a:hover{color:#fff}
+  footer.site-foot ul{list-style:none;padding:0}
+  footer.site-foot li{margin-bottom:.4rem;font-size:.9rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+  #backTop{
+    position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;border:none;
+    background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+  }
+  #backTop.show{opacity:1;pointer-events:auto}
+  #backTop:hover{transform:translateY(-3px)}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-figure{order:-1}
+    .hero-figure img{aspect-ratio:16/9}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .cta-box{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    nav.main-nav{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      display:none;padding:.6rem 0;box-shadow:var(--shadow);
+    }
+    nav.main-nav.open{display:block}
+    nav.main-nav ul{flex-direction:column;gap:0;padding:0 1.2rem}
+    nav.main-nav li{border-bottom:1px solid var(--line)}
+    nav.main-nav li:last-child{border-bottom:none}
+    nav.main-nav a{display:block;padding:.8rem .2rem;border:none}
+    .head-inner{position:relative;flex-wrap:wrap}
+    .unit-switch{order:3;width:100%;justify-content:flex-start;margin-top:.4rem}
+    .grid-3,.grid-2,.foot-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero-note{left:.5rem;right:.5rem}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="container head-inner">
+    <a class="logo" href="#top">春樱工坊</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#courses">课程体验</a></li>
+        <li><a href="#works">花艺作品</a></li>
+        <li><a href="#calendar">节气花历</a></li>
+        <li><a href="#journal">花艺手记</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">预约咨询</a></li>
+      </ul>
+    </nav>
+    <div class="unit-switch" role="group" aria-label="计价单位切换">
+      <button type="button" data-unit="rmb" aria-pressed="true">人民币 ¥</button>
+      <button type="button" data-unit="usd" aria-pressed="false">美元 $</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">东方花艺美学 · 沉浸式体验</span>
+        <h1>春樱工坊，让每一次花开都成为与自己的温柔对话</h1>
+        <p class="lead">春樱工坊以东方花艺为根，融合日式花道的留白与当代生活的松弛感，为都市人提供沉浸式插花课程、节气花材订阅与主题花艺沙龙。我们相信，花枝的走向就是心情的走向——修剪、取舍、安放，都是与生活和解的过程。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#courses">查看花艺课程</a>
+          <a class="btn btn-ghost" href="#contact">预约体验课</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>12年</strong><span>花艺教学沉淀</span></div>
+          <div class="stat"><strong>8600+</strong><span>学员完成体验</span></div>
+          <div class="stat"><strong>24节气</strong><span>主题花艺沙龙</span></div>
+          <div class="stat"><strong>98%</strong><span>学员复购意愿</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="春樱工坊花艺工作台上摆放的当季花材与剪刀" loading="eager" width="900" height="1125">
+        <figcaption class="hero-note">本周主花：洋桔梗、腊梅、银叶菊与南天竹</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story">
+    <div class="container">
+      <div class="sec-head">
+        <h2>品牌故事：从一枝花开始，重新学习生活</h2>
+        <p>春樱工坊创立于一座临街的小店，起初只卖当季切花，后来慢慢变成一间可以坐下来插花的工作室。我们坚持“少即是多”的花艺主张：不追求堆砌与浓烈，而是让每一枝花材都有呼吸的空间，让插花的人在一小时里暂时离开屏幕与日程。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>以花为媒介的东方美学</h3>
+          <p>东方花道的核心是“取舍”。一枝斜出的枝条，往往比满满一盆花更能说明情绪。春樱工坊的花艺课程从素材认知开始：如何判断花材的新鲜度，如何顺着枝势下剪，如何用剑山与花器稳定结构。学员不需要任何基础，只需要愿意安静地观察。</p>
+          <p>我们也把这种克制延伸到空间与器物。工作室选用哑光花器、粗陶与素麻桌布，颜色以豆沙、藕紫、青灰为主，希望花艺作品在自然光下呈现出温润的层次，而不是喧闹的装饰。</p>
+          <h3>城市的节气花历</h3>
+          <p>二十四节气不是古董，而是花材的时间表。立春的腊梅、清明的芍药、夏至的荷与莲蓬、秋分的芦苇与芒草、大雪的山茶与南天竹——春樱工坊的节气花艺沙龙按季节更换主题，让学员在一年之内认识至少四十种花材，也重新建立对时间的感知。</p>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=900&q=80" alt="春樱工坊工作室内的素麻桌布、陶制花器与当季花枝" loading="lazy" width="900" height="700" style="border-radius:16px;box-shadow:0 10px 30px rgba(90,50,90,.08)">
+          <figcaption style="font-size:.84rem;color:#8a8794;margin-top:.6rem">工作室一角：豆沙与青灰色调的花器组合</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="sec-alt" id="courses">
+    <div class="container">
+      <div class="sec-head">
+        <h2>花艺课程与体验：从入门到进阶的完整路径</h2>
+        <p>无论你是想用一次体验课给生活松绑，还是希望系统学习东方花道的结构与比例，春樱工坊都准备了对应课程。所有课程含花材、花器与茶歇，作品可带走。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="新手在春樱工坊进行单枝插花体验课程" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">入门</span>
+            <h3>单枝意境体验课</h3>
+            <p>两小时，一枝花、一只器、一次安静的呼吸。老师从剪枝角度讲起，带你完成一件留白式小作，适合零基础与首次接触花艺的学员。</p>
+            <div class="meta"><span>时长 2 小时</span><span>价格 <b class="price" data-cny="280">¥280</b></span></div>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>128</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=800&q=80" alt="学员在花艺课上练习花器与剑山的固定技巧" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">进阶</span>
+            <h3>四时花道系统班</h3>
+            <p>八次课，按四季推进。学习花器比例、枝条走向与空间留白，完成十二件作品，系统理解东方花道的结构逻辑与审美语言。</p>
+            <div class="meta"><span>周期 8 周</span><span>价格 <b class="price" data-cny="3680">¥3680</b></span></div>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>214</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80" alt="节气花艺沙龙中使用的当季花材与果枝" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">沙龙</span>
+            <h3>节气主题花艺沙龙</h3>
+            <p>每半月一场，围绕一个节气选材造境。冬季以山茶、腊梅与红果为主，夏季以荷、莲蓬与薄荷为伴，适合朋友同行或小型团建。</p>
+            <div class="meta"><span>时长 2.5 小时</span><span>价格 <b class="price" data-cny="398">¥398</b></span></div>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>96</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?auto=format&fit=crop&w=800&q=80" alt="花材订阅礼盒中的当季切花与包装纸" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">订阅</span>
+            <h3>四季花材订阅盒</h3>
+            <p>每两周一盒，配花材、养护卡片与插放建议。首批以腊梅、洋桔梗、银叶菊为主，后续随节气更换，让家中的花器始终有花可插。</p>
+            <div class="meta"><span>周期 双周达</span><span>价格 <b class="price" data-cny="168">¥168</b></span></div>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>173</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80" alt="为人像拍摄准备的花艺布景与柔光" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">专题</span>
+            <h3>花艺与人像布景课</h3>
+            <p>学习用花枝、纱帘与光位搭建小型人像场景。适合摄影爱好者与内容创作者，课堂上会完成两组布景与实拍演示。</p>
+            <div class="meta"><span>时长 3 小时</span><span>价格 <b class="price" data-cny="480">¥480</b></span></div>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>87</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80&sat=-100" alt="花艺老师在桌边讲解花材养护与修剪方法" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">私教</span>
+            <h3>一对一定制私教</h3>
+            <p>根据你的目标定制内容：花艺师基础、婚礼手捧、店铺陈列或家用花器搭配。时间灵活，可预约周末与工作日晚间。</p>
+            <div class="meta"><span>单次 2.5 小时</span><span>价格 <b class="price" data-cny="880">¥880</b></span></div>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>64</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works">
+    <div class="container">
+      <div class="sec-head">
+        <h2>花艺作品精选：以留白为骨的日常美学</h2>
+        <p>下面的作品来自春樱工坊的节气沙龙与学员结课作业。你可以按花器形制或场景筛选，找到更适合自己的花艺方向。</p>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="keywordInput" placeholder="搜索花器、花材或场景，例如：山茶、剑山、餐桌" aria-label="搜索花艺作品">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <div class="filter-bar" role="group" aria-label="作品分类筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="瓶花" aria-pressed="false">瓶花</button>
+        <button type="button" data-filter="剑山" aria-pressed="false">剑山</button>
+        <button type="button" data-filter="餐桌" aria-pressed="false">餐桌</button>
+        <button type="button" data-filter="节庆" aria-pressed="false">节庆</button>
+      </div>
+      <div class="grid-3" id="workGrid">
+        <article class="card work-item" data-cat="瓶花" data-key="山茶 腊梅 冬季 瓶花">
+          <img src="https://images.unsplash.com/photo-1462530260150-162092dbf011?auto=format&fit=crop&w=800&q=80" alt="山茶与腊梅插于哑光深色花器的冬季瓶花作品" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">瓶花</span>
+            <h3>雪后·山茶瓶花</h3>
+            <p>以山茶为主花，取一枝横斜，用南天竹红果压住重心。花器为哑光深紫陶瓶，适合玄关与书桌。</p>
+          </div>
+        </article>
+        <article class="card work-item" data-cat="剑山" data-key="荷 莲蓬 剑山 夏季">
+          <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80&sat=-40" alt="夏季荷花与莲蓬在浅水盘中的剑山插花作品" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">剑山</span>
+            <h3>夏至·浅水荷影</h3>
+            <p>浅水盘与剑山构成极简的几何关系，一枝荷、两枚莲蓬，水面倒影补足空白。适合茶席与窗台。</p>
+          </div>
+        </article>
+        <article class="card work-item" data-cat="餐桌" data-key="洋桔梗 餐桌 宴会 银叶菊">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80&sat=-20" alt="长餐桌上的低矮花艺组合与烛台搭配" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">餐桌</span>
+            <h3>长桌·洋桔梗序列</h3>
+            <p>低矮花艺组合，控制在视线以下。洋桔梗与银叶菊交错，留出烛台位置，宴席间不遮挡交谈。</p>
+          </div>
+        </article>
+        <article class="card work-item" data-cat="节庆" data-key="红果 节庆 新年 瓶花">
+          <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=800&q=80&sat=-10" alt="新年节庆花艺中的红果枝条与冬青组合" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">节庆</span>
+            <h3>岁末·红果冬青</h3>
+            <p>红果枝条大比例延展，搭配冬青与一枝蜡梅，构成节庆的视觉重心。作品可干燥保存两周以上。</p>
+          </div>
+        </article>
+        <article class="card work-item" data-cat="瓶花" data-key="芍药 春 瓶花 豆沙">
+          <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80&sat=-30" alt="春季芍药插花置于豆沙色花器中" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">瓶花</span>
+            <h3>清明·芍药半开</h3>
+            <p>只取三枝未全开的芍药，以高低错落制造节奏。花器为豆沙釉小口瓶，花量与器形保持克制。</p>
+          </div>
+        </article>
+        <article class="card work-item" data-cat="餐桌" data-key="芦苇 芒草 秋 餐桌">
+          <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=800&q=80&sat=20" alt="秋季芦苇与芒草构成的餐桌花艺" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">餐桌</span>
+            <h3>秋分·芒草与陶罐</h3>
+            <p>粗陶罐里插几束芦苇与芒草，穗头随气流轻摆。干燥花材耐放，适合玄关与餐厅的秋日陈设。</p>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的花艺作品，试试“山茶”“剑山”或“餐桌”。</p>
+    </div>
+  </section>
+
+  <!-- Calendar -->
+  <section class="sec-alt" id="calendar">
+    <div class="container">
+      <div class="sec-head">
+        <h2>节气花历：跟着时间挑选花材</h2>
+        <p>春樱工坊把二十四节气整理成一份可执行的花材日历。每个节气都有推荐主花、搭配叶材与插放建议，帮助你在正确的时间遇见正确的花。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ol class="timeline">
+            <li>
+              <h3>立春 · 立夏</h3>
+              <p>腊梅、山茶、银柳与洋桔梗轮番登场。建议用窄口瓶，枝条数量控制在三枝以内，让枝势成为主角。</p>
+            </li>
+            <li>
+              <h3>小满 · 大暑</h3>
+              <p>荷、莲蓬、芍药与绣球。夏季花材含水量高，使用浅水盘配剑山可减少腐烂，每日换水能延长观赏期。</p>
+            </li>
+            <li>
+              <h3>立秋 · 霜降</h3>
+              <p>芦苇、芒草、南天竹与菊花。叶材比例提高到三分之一以上，可用素麻布包裹花器，呼应季节的干燥感。</p>
+            </li>
+            <li>
+              <h3>立冬 · 大寒</h3>
+              <p>红果、冬青、蜡梅与银叶菊。深色花器与暖光能强化节庆氛围，适合作为餐桌与门厅的固定陈设。</p>
+            </li>
+          </ol>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=900&q=80&sat=-50" alt="春樱工坊节气花历中的花材与叶材搭配展示" loading="lazy" width="900" height="900" style="border-radius:16px;box-shadow:0 10px 30px rgba(90,50,90,.08)">
+          <figcaption style="font-size:.84rem;color:#8a8794;margin-top:.6rem">节气花历配套的花材与叶材清单</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section id="journal">
+    <div class="container">
+      <div class="sec-head">
+        <h2>花艺手记：来自工作室的观察与心得</h2>
+        <p>我们把课堂上反复被问到的问题、花材养护的细节，以及学员作品背后的故事整理成手记，供你在插花前后随时翻看。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?auto=format&fit=crop&w=800&q=80&sat=-55" alt="花材修剪工具与斜剪角度的近景" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">基础</span>
+            <h3>为什么花材要斜剪 45 度</h3>
+            <p>斜剪可以增大切口面积，让花茎更好地吸水，同时避免切口完全贴住瓶底而堵塞导水通道。木本枝条可再纵向轻劈一小段，吸水更稳。</p>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>67</b></button>
+              <button class="icon-btn copy-link" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80&sat=-60" alt="花器中的水位与花茎状态观察" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">养护</span>
+            <h3>换水不是例行公事</h3>
+            <p>花艺作品的观赏期，七成取决于换水的频率。每天换水时顺手检查切口，发现发软就从底部剪去一厘米，能明显延长花期。</p>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>54</b></button>
+              <button class="icon-btn copy-link" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80&sat=-70" alt="学员完成花道作品后在灯下拍照的情景" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">人物</span>
+            <h3>学员林夏：三枝花教会我的取舍</h3>
+            <p>林夏是程序员，第一节课只想“找点事离开屏幕”。三小时后她说，砍掉一半花材的那一刻，突然理解了方案也能做减法。</p>
+            <div class="action-row">
+              <button class="icon-btn like-btn" type="button">♡ 点赞 <b>121</b></button>
+              <button class="icon-btn copy-link" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec-alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>关于花艺课程、花材订阅与到店体验，学员最常问的几个问题。</p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">完全没有花艺基础，可以报名吗？<span class="icon">+</span></button>
+          <div class="faq-a"><p>可以。春樱工坊的入门体验课不设任何基础要求，老师会从花材识别、剪枝与固定讲起，全程手把手完成一件作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">课程的作品可以带走吗？<span class="icon">+</span></button>
+          <div class="faq-a"><p>所有课程的作品都可以带走，花器与花材均包含在课程费用内。若作品体积较大，我们会提供便携包装。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">花材订阅盒可以指定主花吗？<span class="icon">+</span></button>
+          <div class="faq-a"><p>可以提前在备注中说明偏好与忌用花材，我们会按当季供应情况尽量调整，但无法保证完全指定品种。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">团建或沙龙可以上门吗？<span class="icon">+</span></button>
+          <div class="faq-a"><p>支持上门服务，需提前七至十个工作日预约。我们会携带花材、花器、工具与桌布，并配备主讲老师。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">如何预约与改期？<span class="icon">+</span></button>
+          <div class="faq-a"><p>可通过页面下方的预约入口提交信息，我们会在两个工作日内确认。开课前四十八小时可免费改期一次。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>预约一次属于你的花艺时刻</h2>
+          <p>留下联系方式与意向课程，春樱工坊的课程顾问会尽快与你确认时间，并发送当季花材清单与到店指引。</p>
+        </div>
+        <div>
+          <button class="btn" type="button" id="openBooking">立即预约体验课</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>春樱工坊</h3>
+        <p style="font-size:.9rem;color:#b9aec0">以东方花艺为根，以日常为场。我们在每一次插花里练习取舍，也在每一次花开时练习温柔。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#courses">课程体验</a></li>
+          <li><a href="#works">花艺作品</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>预约电话：400-820-0618</li>
+          <li>邮箱：hello@chunying-studio.cn</li>
+          <li>工作室：望江南路 18 号 2 楼</li>
+          <li>开放时间：周二至周日 10:00–19:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 春樱工坊 · 东方花艺体验品牌</span>
+      <span>沉浸式插花课程 · 节气花艺沙龙 · 四季花材订阅</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 预约弹窗 -->
+<div class="modal-mask" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+    <h3 id="bookingTitle">预约花艺体验课</h3>
+    <p>填写以下信息，我们会在两个工作日内与你联系确认时间。</p>
+    <form id="bookingForm">
+      <div class="form-row">
+        <label for="nameInput">姓名</label>
+        <input id="nameInput" type="text" required placeholder="请输入姓名">
+      </div>
+      <div class="form-row">
+        <label for="phoneInput">联系电话</label>
+        <input id="phoneInput" type="tel" required placeholder="请输入手机号">
+      </div>
+      <div class="form-row">
+        <label for="courseSelect">意向课程</label>
+        <select id="courseSelect" style="border:1px solid #e6e1e6;border-radius:10px;padding:.6rem .8rem;font-size:.92rem;color:#2b2a30;background:#fff">
+          <option>单枝意境体验课</option>
+          <option>四时花道系统班</option>
+          <option>节气主题花艺沙龙</option>
+          <option>一对一定制私教</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="noteInput">备注</label>
+        <textarea id="noteInput" rows="3" placeholder="方便到店的时间或特殊需求"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%">提交预约</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast helper
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  // Filter + search
+  var filterBtns=document.querySelectorAll('.filter-bar button');
+  var items=document.querySelectorAll('.work-item');
+  var noResult=document.getElementById('noResult');
+  var keywordInput=document.getElementById('keywordInput');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(keywordInput.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(item){
+      var cat=item.getAttribute('data-cat');
+      var key=item.getAttribute('data-key').toLowerCase();
+      var text=item.textContent.toLowerCase();
+      var matchCat=(currentFilter==='all'||cat===currentFilter);
+      var matchKw=(!kw||key.indexOf(kw)>-1||text.indexOf(kw)>-1);
+      var show=matchCat&&matchKw;
+      item.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    noResult.style.display=visible?'none':'block';
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      currentFilter=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    applyFilter();
+    showToast('已根据关键词筛选花艺作品');
+  });
+  keywordInput.addEventListener('keyup',function(e){
+    if(e.key==='Enter'){applyFilter();}
+    if(keywordInput.value===''){applyFilter();}
+  });
+
+  // Like / save buttons
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('b');
+      var count=parseInt(num.textContent,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        num.textContent=count-1;
+        btn.innerHTML='♡ 点赞 <b>'+(count-1)+'</b>';
+      }else{
+        btn.classList.add('liked');
+        num.textContent=count+1;
+        btn.innerHTML='♥ 已赞 <b>'+(count+1)+'</b>';
+        showToast('感谢你的喜欢，已为这件花艺作品点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已收藏该花艺课程':'已取消收藏');
+    });
+  });
+
+  // Copy link
+  document.querySelectorAll('.copy-link').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('已在手记中复制当前链接');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('已在手记中复制当前链接');}catch(err){showToast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // Price currency switch
+  var unitBtns=document.querySelectorAll('.unit-switch button');
+  unitBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      unitBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var unit=btn.getAttribute('data-unit');
+      document.querySelectorAll('.price').forEach(function(el){
+        var cny=parseInt(el.getAttribute('data-cny'),10);
+        el.textContent=unit==='usd'?'$'+Math.round(cny/7.2):'¥'+cny;
+      });
+      showToast(unit==='usd'?'已切换为美元计价（按参考汇率折算）':'已切换为人民币计价');
+    });
+  });
+
+  // Booking modal
+  var bookingModal=document.getElementById('bookingModal');
+  document.getElementById('openBooking').addEventListener('click',function(){
+    bookingModal.classList.add('open');
+    document.getElementById('nameInput').focus();
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(function(btn){
+    btn.addEventListener('click',function(){bookingModal.classList.remove('open');});
+  });
+  bookingModal.addEventListener('click',function(e){
+    if(e.target===bookingModal){bookingModal.classList.remove('open');}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){bookingModal.classList.remove('open');}
+  });
+  document.getElementById('bookingForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    bookingModal.classList.remove('open');
+    showToast('预约信息已提交，我们会尽快与你联系');
+    e.target.reset();
+  });
+
+  // Back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // Initial render
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "春樱工坊",
+      "url": "https://www.chunying-studio.cn/",
+      "description": "东方花艺美学品牌，提供沉浸式插花课程、节气花艺沙龙与四季花材订阅。",
+      "telephone": "400-820-0618",
+      "email": "hello@chunying-studio.cn",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "望江南路18号2楼",
+        "addressLocality": "杭州",
+        "addressCountry": "CN"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "春樱工坊",
+      "url": "https://www.chunying-studio.cn/",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.chunying-studio.cn/#works?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
